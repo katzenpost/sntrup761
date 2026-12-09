@@ -1,0 +1,8 @@
+gen.c emits ../openssh_vectors.json from OpenSSH's sntrup761.c
+(openssh-portable master, $OpenBSD: sntrup761.c,v 1.9 2026/01/20$,
+SHA-256 61560b7d7f0a6749090ebe807321baab5bfe7d69a861ff28e65b1b459b6549b0).
+randombytes is an AES-256-CTR keystream (key = 32 copies of the vector
+index, zero IV). Rebuild with:
+
+  curl -O https://raw.githubusercontent.com/openssh/openssh-portable/master/sntrup761.c
+  cc -O2 -I. -o gen gen.c sntrup761.c -lcrypto && ./gen > ../openssh_vectors.json
